@@ -9,7 +9,8 @@ def _names(text, limit=None):
     items = [d["name"].replace(" ", "") for d in json.loads(text)]
     return items[:limit] if limit else items
 
-
+# Extract the director's name from the crew data 
+# 
 
 def _director(text):
     for d in json.loads(text):
