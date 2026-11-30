@@ -10,6 +10,7 @@ def _names(text, limit=None):
     return items[:limit] if limit else items
 
 
+
 def _director(text):
     for d in json.loads(text):
         if d["job"] == "Director":
@@ -29,6 +30,7 @@ def load_data(raw_dir="data/raw"):
         + df["cast"].apply(lambda x: " ".join(_names(x, 3))) + " "
         + df["crew"].apply(_director)
     )
+    
     df["genre_list"] = df["genres"].apply(lambda x: ", ".join(d["name"] for d in json.loads(x)))
     return df[["title", "overview", "genre_list", "vote_average", "soup"]].drop_duplicates("title").reset_index(drop=True)
 
