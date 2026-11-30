@@ -1,6 +1,6 @@
 import requests
 import streamlit as st
-
+import re
 API_URL = "http://127.0.0.1:8000/chat"
 
 st.set_page_config(page_title="Movie Recommender", page_icon="🎬", layout="centered")
@@ -16,6 +16,8 @@ with st.sidebar:
         "funny family movie with animals",
         "space adventure with robots",
         "romantic movie set in Paris",
+        "Adventure movie like Jumanji",
+        "Si-Fi movie like Avatar",
     ]
     clicked = None
     for ex in examples:
