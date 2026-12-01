@@ -3,11 +3,17 @@ import streamlit as st
 import re
 API_URL = "http://127.0.0.1:8000/chat"
 
+
 st.set_page_config(page_title="Movie Recommender", page_icon="🎬", layout="centered")
 st.title("🎬 Movie Recommender Chatbot")
 st.caption("Ask for movies like a title, or describe what you want to watch.")
 
-# ---------- sidebar ----------
+# ---------- sidebar ---------- ------
+
+
+
+# - 
+
 with st.sidebar:
     st.header("Try these")
     examples = [
@@ -24,11 +30,13 @@ with st.sidebar:
         if st.button(ex, use_container_width=True):
             clicked = ex
     st.divider()
-    if st.button("🗑️ Clear chat", use_container_width=True):
+
+
+    if st.button(" 🗑️ Clear chatt", use_container_width=True):
         st.session_state.pop("history", None)
         st.rerun()
 
-# ---------- chat state ----------
+
 if "history" not in st.session_state:
     
     st.session_state.history = [
@@ -66,7 +74,7 @@ if prompt:
     except requests.exceptions.RequestException:
         bot = {
             "role": "assistant",
-            "text": "⚠️ I can't reach the API. Make sure `uvicorn api.main:app --reload` is running.",
+            "text": "⚠️ I can't reach your connection and connect to the API. Make sure `uvicorn api.main:app --reload` is running.",
             "movies": [],
         }
     st.session_state.history.append(bot)
