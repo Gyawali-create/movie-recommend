@@ -8,7 +8,12 @@ st.set_page_config(page_title="Movie Recommender", page_icon="🎬", layout="cen
 st.title("🎬 Movie Recommender Chatbot")
 st.caption("Ask for movies like a title, or describe what you want to watch.")
 
+
 # ---------- sidebar ---------- ------
+
+
+
+
 
 
 
